@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ECEEF4" id="themeColorMeta"><meta name="color-scheme" content="light dark">
+<script>(function(){var t=null;try{t=localStorage.getItem('emv')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.getElementById('themeColorMeta').content=t==='dark'?'#080A0F':'#ECEEF4'})();</script>
+<title>Kat İrtifakı - Kat Mülkiyeti Sistemi</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232F7BFF'/%3E%3Cstop offset='1' stop-color='%230A2F8F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M16 50V22l16-9 16 9v28z' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 50V36h12v14M24 26h4M36 26h4' stroke='white' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">
+  <div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M10 21v-6h4v6M8 11h1M15 11h1"/></svg></div><div class="brand"><b>Kat İrtifakı - Kat Mülkiyeti</b><small>Arsa payı doğrulama · malik atama · XLS</small></div>
+  <div class="sp"></div>
+  <a class="ib pr" href="https://emvalis.github.io/" title="Ana sayfa"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span class="lb">Ana Sayfa</span></a>
+  <div class="tools"><a class="ib" href="https://emvalis.github.io/geri-bildirim/" target="_blank" rel="noopener" title="Hata ve öneri bildir"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="lb">Geri Bildirim</span></a>
+  <button class="ib" id="bSnd" title="Sesi aç/kapat"></button>
+  <div class="tog" id="tog" role="switch" aria-checked="false" aria-label="Tema değiştir" data-tip="Açık / koyu tema" tabindex="0"><div class="knob" id="knob"></div></div>
+  </div><button class="ib dg" id="bReset" title="Tüm verileri sıfırla"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span class="lb">Sıfırla</span></button>
+</div>
+<div class="stp" id="stp">
+  <button class="st" data-s="1"><i>1</i><span>Veri Yükle<small>Yükle ve doğrula</small></span></button>
+  <button class="st" data-s="2"><i>2</i><span>Malik Ata<small>Daire – malik</small></span></button>
+  <button class="st" data-s="3"><i>3</i><span>XLS İndir<small>Çıktı</small></span></button>
+</div>
+<main>
+<section class="pg" id="p1">
+  <h2>1 · Dosyaları yükle</h2><p class="sub">CSV zorunlu. Excel, malik atamak için gerekir.</p>
+  <div class="stb" id="stb1"></div>
+  <div class="g2">
+    <div class="card"><h3>CSV Dosyaları <span class="tag rq">Zorunlu</span><button class="ib" id="bKod" style="margin-left:auto;text-transform:none;letter-spacing:0" title="TKGM 3D doğrulama"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Csv İndir</span></button></h3>
+      <p class="hl"><b>TKGM → 3dbinadogrula</b> → Bağımsız Bölüm Listesi → CSV indir. Birden fazla blok varsa her birini ekleyin.</p>
+      <div class="dz" id="cz"><b>CSV sürükleyin veya tıklayın</b><small>Çoklu seçim · blok adı otomatik okunur</small></div>
+      <input type="file" id="ci" accept=".csv" multiple hidden>
+      <div class="fl" id="cl"></div>
+      
+    </div>
+    <div class="card"><h3>Excel Malik Listesi <span class="tag">İsteğe bağlı · malik atamak için</span></h3>
+      <p class="hl"><b>TKGM → Tapu Kütüğü</b> → Malik Listesi → Excel. C: malik · L: pay · M: payda.</p>
+      <div class="dz" id="xz"><b>Excel sürükleyin veya tıklayın</b><small>.xlsx .xlsm .xls</small></div>
+      <input type="file" id="xi" accept=".xlsx,.xlsm,.xls" hidden>
+      <div class="okb" id="xok" style="display:none"></div>
+    </div>
+  </div>
+</section>
+<section class="pg" id="p2">
+  <h2>2 · Malik ata</h2><p class="sub">Malikler yalnızca Excel listesinden seçilir. Çoklu seçim: Ctrl/Shift + tıklama, sonra “Toplu Ata”.</p>
+  <div class="stb" id="stb3"></div>
+  <div class="ma"><div class="card pn" id="pn" style="display:none"><div class="pn-h"><b>Malik Durumu</b><span id="pnS"></span></div><div class="pn-c" id="pnC"></div><div class="pn-l" id="pnL"></div></div>
+  <div class="mr"><div class="tb">
+    <input type="text" id="q" placeholder="Tabloda ara…"><span class="pill" id="rc">0 satır</span><span id="si" style="color:var(--tx3);font-size:12px"></span>
+    <div class="sp"></div>
+    <button class="btn s" id="bAll">Tümünü Seç</button><button class="btn s" id="bNone">Seçimi Kaldır</button><button class="btn s dgr" id="bRst" title="Yalnızca malik atama adımındaki değişiklikleri sıfırla"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Atamaları Sıfırla</button><button class="btn" id="bBulk">Toplu Ata</button>
+  </div>
+  <div class="tw"><div class="emp" id="emp">Tablo boş. 1. adımda CSV yükleyin.</div><table id="tb" style="display:none"><thead id="th"></thead><tbody id="tbd"></tbody></table></div></div></div>
+</section>
+<section class="pg" id="p3">
+  <h2>3 · XLS indir</h2><p class="sub">TAKBİS’e yüklenecek KİKM dosyası Excel 97-2003 (.xls) olarak iner. Ondalık ayraç virgüldür (72.5 → 72,5).</p>
+  <div class="xc" id="xc">
+    <div class="xi"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9.5h2"/></svg><b>XLS</b></div>
+    <div class="xbd"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></svg><span id="xB">TAKBİS uyumlu</span></div>
+    <h3 class="xt" id="xT"></h3>
+    <code class="xf" id="xF"></code>
+    <div class="xs" id="xS"></div>
+    <button class="btn g lg xbtn" id="bExp"></button>
+    <ul class="xk" id="xK"></ul>
+    <details class="xpv"><summary>Dosya önizlemesi <small id="xN"></small></summary><div class="xpt" id="xP"></div></details>
+  </div>
+</section>
+</main>
+<div class="nav"><button class="btn s" id="bPrev">← Geri</button><span id="nv"></span><button class="btn" id="bNext">İleri →</button></div>
+
+<div class="ov" id="mKod"><div class="md"><h3>Mimari Proje Kodu</h3><p>TKGM 3D doğrulama sayfasını açar.</p><input id="kc" placeholder="örn: SONN86" autocomplete="off"><div class="ac"><button class="btn s" data-x>İptal</button><button class="btn" id="kOk">Aç</button></div></div></div>
+<div class="ov" id="mBulk"><div class="md"><h3>Toplu Atama</h3><p id="bd"></p><input id="bi" placeholder="Excel listesinden malik seçin…" autocomplete="off"><div class="bl" id="bl"></div><div class="ac"><button class="btn s" data-x>İptal</button><button class="btn" id="bOk">Uygula</button></div></div></div>
+<div class="ov" id="mC"><div class="md"><h3 id="ct"></h3><p id="cd"></p><div class="ac"><button class="btn s" data-x>İptal</button><button class="btn r" id="cOk">Evet</button></div></div></div>
+<div id="dd"><input id="ddi" placeholder="İsim ara veya yaz…" autocomplete="off"><div id="ddl"></div></div>
+<button class="ib" id="up" aria-label="Yukarı çık">↑</button>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

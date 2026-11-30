@@ -387,3 +387,99 @@ tr.cl:not(:has(+tr.cl)) td{border-bottom:1.5px solid color-mix(in srgb,var(--g,v
 .xc.none{opacity:.65}
 .xc .xi{animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
 @media(max-width:640px){.xc{padding:28px 16px 20px;border-radius:20px}.xs{grid-template-columns:repeat(2,1fr)}.xt{font-size:21px}.xbtn{font-size:14.5px;padding:15px 14px}}
+
+/* ===== v11: mobil uyumluluk düzeltmeleri ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-x:clip}
+button,.ib,.tog,.st,.dz,.btn{touch-action:manipulation}
+.card h3{flex-wrap:wrap}
+.xf{max-width:100%;overflow-wrap:anywhere;word-break:break-all}
+.xt{overflow-wrap:anywhere}
+.nav{bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+.tw{overscroll-behavior-x:contain}
+.emp{overflow-wrap:anywhere}
+
+/* dokunmatik cihazlar: hover animasyonları ve sabit arka plan kapalı */
+@media(hover:none){
+  body{background-attachment:scroll}
+  .ib:hover,.btn:hover,.st:hover,.pi:hover,.mk:hover,.cp:hover,.top .ib:hover,.tools .ib:hover{transform:none;box-shadow:none}
+  .btn:not(.s):hover::after{transform:translateX(-120%)}
+  tr:hover td{background:transparent}
+}
+
+/* tablet: tablo yatay kaydırılır, başlık kaydırma alanına yapışır */
+@media(max-width:900px){
+  .tw{-webkit-overflow-scrolling:touch}
+  th{top:0}
+  .ma .pn{max-height:46dvh;overflow:auto}
+}
+
+/* telefon */
+@media(max-width:720px){
+  /* tablo -> kart görünümü (etiketler mobile.js ile eklenir) */
+  .tw{overflow:visible;background:none;border:0;box-shadow:none;border-radius:0;min-height:0}
+  .emp{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:34px 16px}
+  #tb,#tb tbody{display:block;width:100%}
+  #tb thead{display:none}
+  #tb tr{display:block;margin-bottom:10px;padding:4px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+  #tb td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--bd);white-space:normal;background:transparent!important;box-shadow:none!important;animation:none!important}
+  #tb td:last-child{border-bottom:0;white-space:normal}
+  #tb td::before{content:attr(data-label);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--tx3);line-height:1.25}
+  #tb td[data-label=""],#tb td:not([data-label]){grid-template-columns:minmax(0,1fr)}
+  #tb td[data-label=""]::before,#tb td:not([data-label])::before{display:none}
+  #tb td input{min-width:0;width:100%;font-size:16px;padding:9px 10px;border-color:var(--bd);background:var(--sf2)}
+  #tb td input:disabled{background:transparent;border-color:transparent;padding-left:0}
+  #tb .mb{min-width:0;width:100%;min-height:44px;align-items:center}
+  #tb td.ac2{text-align:left}
+  #tb .dp{min-height:36px;padding:7px 14px}
+  #tb .rm{width:38px;height:38px}
+  #tb tr.gp,#tb tr.cl{border-left:5px solid var(--g,var(--ac));background:color-mix(in srgb,var(--g,var(--ac)) 8%,var(--sf))}
+  #tb tr.rs{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac),var(--sh)}
+  #tb tr.fx{animation:fxm 1.4s ease-out}
+  @keyframes fxm{0%,35%{background-color:color-mix(in srgb,var(--gn) 28%,var(--sf))}}
+
+  /* üst alan: iki satır */
+  .top{flex-wrap:wrap;row-gap:8px}
+  .top .sp{display:none}
+  .logo{order:0;width:36px;height:36px}
+  .brand{order:1;flex:1 1 calc(100% - 52px);min-width:0}
+  .brand b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top>.ib.pr{order:2;margin-right:auto;min-height:38px}
+  .tools{order:3}
+  #bReset{order:4}
+
+  /* araç çubuğu: yapışkan değil, 2 sütun düğmeler */
+  .tb{position:static;padding:0 0 10px;background:none;backdrop-filter:none;gap:8px}
+  .tb .btn{flex:1 1 calc(50% - 4px);justify-content:center;min-height:44px;padding:10px 8px;font-size:12.5px;white-space:normal;text-align:center}
+  .tb input[type=text]{font-size:16px;min-height:44px}
+
+  /* girişler: iOS yakınlaştırmasını önle */
+  .fi input,.md input,#dd input{font-size:16px}
+  .fi input{width:100px}
+  .fi button{min-width:32px;min-height:32px}
+
+  /* kart içi */
+  .dz{padding:22px 12px}
+  .nav .btn{min-height:44px}
+  .xs b{font-size:19px}
+
+  /* modallar: alttan açılan sayfa */
+  .ov{place-items:end center}
+  .md{width:100%;max-width:none;border-radius:20px 20px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90dvh;overflow:auto;animation:sheet .28s cubic-bezier(.2,.9,.3,1)}
+  @keyframes sheet{from{transform:translateY(100%)}}
+  .md .ac{gap:10px}
+  .md .ac .btn{flex:1;justify-content:center;min-height:44px}
+  .bl{max-height:36dvh}
+  .bl button{padding:11px 12px}
+
+  /* açılır liste */
+  #dd{max-height:min(320px,55dvh)}
+  #ddl div{padding:12px 11px}
+}
+
+@media(max-width:380px){
+  main{padding:12px 10px}
+  .st i{width:24px;height:24px;font-size:12px}
+  .stb{padding:10px}
+  #tb td{grid-template-columns:84px minmax(0,1fr)}
+}
